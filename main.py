@@ -1,0 +1,61 @@
+import sqlite3
+
+# Initialize Database and Create Table
+conn = sqlite3.connect("student.db")
+cursor = conn.cursor()
+
+
+def add_student ():
+    pass
+
+def show_student():
+    pass
+
+def update_student():
+    pass
+
+def delete_student():
+    pass
+
+# Main Menu Loop
+def menu():
+    while True:
+        print(" | Student Management System via SQLite DB |")
+        print("1. Add Student")
+        print("2. Show All Students")
+        print("3. Update Student")
+        print("4. Delete Student")
+        print("5. Exit")
+
+        choice = input("Enter your choice (1-5): ")
+
+        if choice == "1":
+            name = input("Enter Student Name: ")
+            marks = input("Enter Student Marks: ")
+            add_student(name, marks)
+
+        elif choice == "2":
+            show_student()
+
+        elif choice == "3":
+            student_id = input("Enter Student ID to update: ")
+            new_marks = input("Enter New Marks: ")
+            update_student(student_id, new_marks)
+
+        elif choice == "4":
+            student_id = input("Enter Student ID to delete: ")
+            delete_student(student_id)
+
+        elif choice == "5":
+            print("Exiting the system. Goodbye!")
+            break
+
+        else:
+            print("Invalid choice! Please try again.")
+
+    # Close connection upon exit
+    conn.close()
+
+
+if __name__ == "__main__":
+    menu()
