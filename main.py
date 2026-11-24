@@ -20,18 +20,21 @@ def add_student(name, marks):
     )
     conn.commit()
     print("Student added successfully!")
-
-# Function to Show All Students
+    
 def show_student():
     cursor.execute("SELECT * FROM student")
     rows = cursor.fetchall()
     print("\n--- Student List ---")
     for student in rows:
-        print(
-            f"ID: {student[0]} | Name: {student[1]} | Marks: {student[2]}"
+        print(f"ID: {student[0]} | Name: {student[1]} | Marks: {student[2]}")
+            
 
-def update_student():
-    pass
+def update_student(student_id, new_marks):
+    cursor.execute(
+        "UPDATE student SET marks = ? WHERE id = ?", (new_marks, student_id)
+    )
+    conn.commit()
+    print("Student updated successfully!")
 
 def delete_student():
     pass
@@ -72,7 +75,7 @@ def menu():
         else:
             print("Invalid choice! Please try again.")
 
-   
+    
 
 
 if __name__ == "__main__":
