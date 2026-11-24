@@ -3,7 +3,15 @@ import sqlite3
 # Initialize Database and Create Table
 conn = sqlite3.connect("student.db")
 cursor = conn.cursor()
-
+cursor.execute(
+    """
+CREATE TABLE IF NOT EXISTS student (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    marks INTEGER NOT NULL
+)
+"""
+)
 
 def add_student ():
     pass
