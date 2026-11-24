@@ -36,8 +36,10 @@ def update_student(student_id, new_marks):
     conn.commit()
     print("Student updated successfully!")
 
-def delete_student():
-    pass
+def delete_student(student_id):
+    cursor.execute("DELETE FROM student WHERE id = ?", (student_id,))
+    conn.commit()
+    print("Student deleted successfully!")
 
 # Main Menu Loop
 def menu():
