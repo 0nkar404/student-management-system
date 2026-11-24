@@ -13,9 +13,14 @@ CREATE TABLE IF NOT EXISTS student (
 """
 )
 
-def add_student ():
-    pass
-
+# Function to Add a Student
+def add_student(name, marks):
+    cursor.execute(
+        "INSERT INTO student (name, marks) VALUES (?, ?)", (name, marks)
+    )
+    conn.commit()
+    print("Student added successfully!")
+    
 def show_student():
     pass
 
