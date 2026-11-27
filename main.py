@@ -24,9 +24,13 @@ def add_student(name, marks):
 def show_student():
     cursor.execute("SELECT * FROM student")
     rows = cursor.fetchall()
-    print("\n--- Student List ---")
-    for student in rows:
-        print(f"ID: {student[0]} | Name: {student[1]} | Marks: {student[2]}")
+
+    if not rows:
+        print("\nNo student records found.")
+    else:
+        print("\n--- Student List ---")
+        for student in rows:
+            print(f"ID: {student[0]} | Name: {student[1]} | Marks: {student[2]}")
             
 
 def update_student(student_id, new_marks):
@@ -75,7 +79,7 @@ def menu():
             break
 
         else:
-            print("Invalid choice! Please try again.")
+            print("Invalid choice ! Please try again.")
 
     
 
