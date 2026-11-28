@@ -34,7 +34,7 @@ A Python-based application for managing student records using an SQLite database
 1. Clone this repository:
 
    ```bash
-   git clone YOUR_REPOSITORY_URL
+   git clone https://github.com/0nkar404/student-management-system
    ```
 
 2. Open the project folder.
