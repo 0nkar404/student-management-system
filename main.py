@@ -57,12 +57,15 @@ def menu():
     manager = StudentManager()
 
     while True:
-        print(" | Student Management System via SQLite DB |")
-        print("1. Add Student")
-        print("2. Show All Students")
-        print("3. Update Student")
-        print("4. Delete Student")
-        print("5. Exit")
+        print("\n" + "=" * 40)
+        print("   STUDENT MANAGEMENT SYSTEM (SQLite)")
+        print("=" * 40)
+        print("  1. Add Student")
+        print("  2. Show All Students")
+        print("  3. Update Student")
+        print("  4. Delete Student")
+        print("  5. Exit")
+        print("-" * 40)
 
         choice = input("Enter your choice (1-5): ")
 
